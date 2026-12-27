@@ -47,13 +47,18 @@ Arabic-OCR/
 
 ## Pipeline
 
-```
-input file
-    ↓
-PDF? ──yes──→ pypdf text layer ──→ page has text? ──no──→ render page (300 dpi) → Tesseract OCR
- │                                       │yes
- no (image)                              ↓
- └──────────→ Tesseract OCR ──────→ normalize_arabic → text_quality → .txt + .json
+```mermaid
+flowchart LR
+    A[PDF or image] --> B{PDF?}
+    B -->|yes| C[pypdf text layer]
+    C --> D{page has<br/>≥ 30 chars?}
+    D -->|yes| N
+    D -->|no| R[pdftoppm 300 dpi] --> T[Tesseract ara]
+    B -->|image| T
+    T --> N[normalize_arabic<br/>NFKC · tatweel · bidi marks]
+    N --> Q[text_quality<br/>Arabic ratio · broken ligatures]
+    Q --> O[(.txt + .json per page)]
+    style D fill:#6a3fb5,color:#fff
 ```
 
 ---
