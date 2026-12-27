@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" width="100%"></p>
+
 # Arabic OCR — PDF & Image Text Extraction
 
 Extracting clean Arabic text from PDFs and images: the PDF text layer when it exists, Tesseract OCR when it does not, and Arabic-specific normalization and quality checks on the result.
